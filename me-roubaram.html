@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me Roubaram | T.I BANK</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --ti-green: #A3E635; /* Cor principal da sua marca */
+            --ti-green-hover: #bef264;
+            --deep-black: #000000;
+            --black-form-bg: #050505;
+            --white: #FFFFFF;
+            --gray-text: #86868b;
+            --input-border: #333333;
+            --error-red: #E11D48;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+
+        body { 
+            display: flex; 
+            min-height: 100vh; 
+            background-color: var(--deep-black); 
+            color: var(--white); 
+            overflow-x: hidden;
+        }
+
+        /* --- Lado Esquerdo - Imagem do Cartão e Logo --- */
+        .left-side {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 100%), 
+                        url('https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?q=80&w=1200') center/cover no-repeat;
+            display: flex;
+            align-items: flex-start;
+            padding: 40px;
+            position: relative;
+        }
+
+        .logo-nu { 
+            width: 50px; 
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+            /* Substitua 'logo.png' pela URL real da sua logo verde */
+        }
+
+        /* --- Lado Direito - Formulário de Login --- */
+        .right-side {
+            flex: 1;
+            background-color: var(--black-form-bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        /* Cabeçalho da Seção */
+        .header-content { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            margin-bottom: 30px; 
+        }
+        .header-content h2 { 
+            font-size: 1.2rem; 
+            font-weight: 600; 
+            letter-spacing: -0.5px;
+        }
+        .shield-icon { 
+            color: var(--ti-green); 
+            width: 28px;
+            height: 28px;
+        }
+
+        /* Texto Principal */
+        .form-container h1 { 
+            font-size: 2rem; 
+            font-weight: 700;
+            margin-bottom: 15px; 
+            line-height: 1.2; 
+            letter-spacing: -1px;
+        }
+        .form-container p { 
+            font-size: 1rem;
+            color: var(--gray-text); 
+            margin-bottom: 40px; 
+            line-height: 1.5; 
+            font-weight: 500;
+        }
+
+        /* --- Estilização dos Inputs (Estilo Nubank Clean) --- */
+        .input-box { 
+            margin-bottom: 30px; 
+            border-bottom: 1px solid var(--input-border); 
+            padding: 10px 0; 
+            position: relative;
+            transition: border-color 0.3s ease;
+        }
+        
+        /* Estado de Foco */
+        .input-box:focus-within {
+            border-bottom-color: var(--ti-green);
+        }
+
+        .input-box label { 
+            display: block; 
+            color: var(--gray-text); 
+            font-size: 0.85rem; 
+            font-weight: 600;
+            margin-bottom: 8px; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-box input { 
+            width: 100%; 
+            background: none; 
+            border: none; 
+            color: var(--white); 
+            font-size: 1.1rem; 
+            font-weight: 500;
+            outline: none; 
+            padding: 5px 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* Placeholders */
+        .input-box input::placeholder {
+            color: #444;
+        }
+
+        /* Campo de Senha com Ícone */
+        .password-field { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: relative;
+        }
+        .eye-icon { 
+            color: #555; 
+            cursor: pointer; 
+            position: absolute;
+            right: 0;
+            bottom: 8px;
+            width: 22px;
+            height: 22px;
+            transition: color 0.3s;
+        }
+        .eye-icon:hover {
+            color: var(--white);
+        }
+
+        /* Link Esqueci a senha */
+        .forgot-link { 
+            color: var(--ti-green); 
+            text-decoration: none; 
+            font-size: 0.95rem; 
+            font-weight: 600; 
+            display: block; 
+            margin-top: 25px; 
+            transition: color 0.3s ease;
+        }
+        .forgot-link:hover {
+            color: var(--ti-green-hover);
+        }
+
+        /* --- Mensagens de Erro --- */
+        .error-message {
+            color: var(--error-red);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: -15px;
+            margin-bottom: 15px;
+            display: none; /* Escondido por padrão */
+        }
+        .error-message.show {
+            display: block;
+        }
+        .input-box.error {
+            border-bottom-color: var(--error-red);
+        }
+
+        /* --- Botão Acessar --- */
+        .btn-access {
+            width: 100%; 
+            background: var(--ti-green); 
+            color: var(--deep-black); 
+            border: none; 
+            padding: 20px; 
+            border-radius: 50px; 
+            font-size: 1.1rem; 
+            font-weight: 700;
+            margin-top: 50px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-access:hover {
+            background: var(--ti-green-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(163, 230, 53, 0.3);
+        }
+        
+        .btn-access i {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+        .btn-access:hover i {
+            transform: translateX(5px);
+        }
+
+        /* --- Footer Links Finais --- */
+        .footer-links {
+            position: absolute; 
+            bottom: 40px; 
+            left: 10%; 
+            right: 10%;
+            display: flex; 
+            justify-content: center; 
+            gap: 50px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+        }
+        .footer-links a { 
+            color: var(--ti-green); 
+            text-decoration: none; 
+            font-size: 0.95rem; 
+            font-weight: 600; 
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--ti-green-hover);
+        }
+
+        /* --- Responsividade (Mobile) --- */
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .left-side { flex: none; height: 300px; padding: 25px; }
+            .right-side { flex: 1; padding: 60px 20px 100px; }
+            .form-container h1 { font-size: 1.8rem; }
+            .footer-links { flex-direction: column; gap: 15px; text-align: center; bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="left-side">
+        <img src="logo.png" alt="T.I BANK" style="height: 100px;">
+    </div>
+
+    <div class="right-side">
+        <div class="header-content">
+            <i data-lucide="shield-check" class="shield-icon"></i>
+            <h2>Me Roubaram</h2>
+        </div>
+
+        <div class="form-container">
+            <h1>Estamos aqui para te ajudar. Siga o passo a passo para proteger sua conta.</h1>
+            <p>Acesse sua conta para bloquearmos seus cartões e deslogarmos dos seus aparelhos.</p>
+
+            <form id="loginForm">
+                <div class="input-box" id="cpfBox">
+                    <label for="cpfInput">CPF</label>
+                    <input type="text" id="cpfInput" placeholder="000.000.000-00" maxlength="14" autocomplete="off" required>
+                </div>
+                <p id="cpfError" class="error-message">CPF inválido. Verifique o número e tente novamente.</p>
+
+                <div class="input-box">
+                    <label for="passwordInput">Senha</label>
+                    <div class="password-field">
+                        <input type="password" id="passwordInput" placeholder="Sua senha do app" required>
+                        <i data-lucide="eye" class="eye-icon" id="togglePassword"></i>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.85rem; color: var(--gray-text); font-weight: 500;">Use a senha de acesso ao app, com 8 letras e/ou números.</p>
+                <a href="#" class="forgot-link">Esqueci a senha</a>
+
+                <button type="submit" class="btn-access">
+                    Acessar <i data-lucide="arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="footer-links">
+            <a href="#">Esqueci a senha</a>
+            <a href="#">Canais de atendimento</a>
+        </div>
+    </div>
+
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+
+        // --- Lógica de Máscara e Validação de CPF ---
+        const cpfInput = document.getElementById('cpfInput');
+        const cpfBox = document.getElementById('cpfBox');
+        const cpfError = document.getElementById('cpfError');
+        const loginForm = document.getElementById('loginForm');
+
+        // 1. Aplica a Máscara enquanto digita (000.000.000-00)
+        cpfInput.addEventListener('input', (e) => {
+            let v = e.target.value;
+            // Remove tudo o que não for dígito
+            v = v.replace(/\D/g, "");
+            
+            // Aplica os pontos e traço
+            if (v.length > 3) v = v.replace(/(\d{3})(\d)/, "$1.$2");
+            if (v.length > 6) v = v.replace(/(\d{3})(\d)/, "$1.$2");
+            if (v.length > 9) v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+            
+            e.target.value = v;
+
+            // Limpa o estado de erro ao voltar a digitar
+            cpfBox.classList.remove('error');
+            cpfError.classList.remove('show');
+        });
+
+        // 2. Validação Completa de CPF (Sequências e Números Repetidos)
+        function validarCPF(cpfLimpo) {
+            if (cpfLimpo.length !== 11) return false;
+
+            // --- A: Bloqueia sequências numéricas óbvias ---
+            // Ex: 12345678909, 98765432100, etc.
+            const sequenciasComuns = [
+                "12345678909", "98765432100", "09876543210", 
+                "01234567890", "23456789012"
+            ];
+            if (sequenciasComuns.includes(cpfLimpo)) return false;
+
+            // --- B: Bloqueia números repetidos ---
+            // Ex: 11111111111, 22222222222, etc.
+            if (/^(\d)\1{10}$/.test(cpfLimpo)) return false;
+
+            // --- C: Validação Matemática Oficial (Dígitos Verificadores) ---
+            let soma = 0;
+            let resto;
+
+            // Validação do 1º dígito
+            for (let i = 1; i <= 9; i++) {
+                soma = soma + parseInt(cpfLimpo.substring(i - 1, i)) * (11 - i);
+            }
+            resto = (soma * 10) % 11;
+            if ((resto === 10) || (resto === 11)) resto = 0;
+            if (resto !== parseInt(cpfLimpo.substring(9, 10))) return false;
+
+            // Validação do 2º dígito
+            soma = 0;
+            for (let i = 1; i <= 10; i++) {
+                soma = soma + parseInt(cpfLimpo.substring(i - 1, i)) * (12 - i);
+            }
+            resto = (soma * 10) % 11;
+            if ((resto === 10) || (resto === 11)) resto = 0;
+            if (resto !== parseInt(cpfLimpo.substring(10, 11))) return false;
+
+            return true;
+        }
+
+        // 3. Gerencia o envio do formulário
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Impede o envio real do form para validação
+
+            const cpfComMascara = cpfInput.value;
+            // Remove pontos e traço para a validação matemática
+            const cpfLimpo = cpfComMascara.replace(/\D/g, "");
+
+            const ehValido = validarCPF(cpfLimpo);
+
+            if (!ehValido) {
+                // Exibe erro
+                cpfBox.classList.add('error');
+                cpfError.classList.add('show');
+                cpfInput.focus();
+            } else {
+                // CPF Valido, pode prosseguir
+                alert("CPF Válido! Indo para o próximo passo de segurança...");
+                // loginForm.submit(); // Descomente esta linha para enviar o form de verdade
+            }
+        });
+
+        // --- Lógica para mostrar/esconder senha ---
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('passwordInput');
+
+        togglePassword.addEventListener('click', function (e) {
+            // Alterna o tipo de input entre 'password' e 'text'
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            // Alterna o ícone (olho aberto / olho fechado)
+            this.dataset.lucide = type === 'password' ? 'eye' : 'eye-off';
+            lucide.createIcons(); // Recria os ícones para aplicar a mudança
+        });
+    </script>
+</body>
+</html>

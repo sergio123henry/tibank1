@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dúvidas Frequentes | T.I BANK</title>
+   
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        
+        /* ==========================================
+   RODAPÉ GLOBAL (HIGH CONTRAST)
+   ========================================== */
+:root {
+    --fundo-footer: #000000;
+    --branco-puro: #FFFFFF;
+    --cinza-claro: #E0E0E0;
+    --cinza-escuro: #666666;
+    --borda: #333333;
+    --ti-green: #A3E635; /* Verde T.I para o hover */
+}
+
+footer {
+    padding: 80px 10%;
+    border-top: 2px solid var(--borda);
+    background-color: var(--fundo-footer);
+    margin-top: 60px; /* Empurra o rodapé para baixo, separando do conteúdo */
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.column h4 {
+    color: var(--branco-puro);
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.column a, .column p {
+    display: block;
+    color: var(--cinza-claro);
+    text-decoration: none;
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.column a:hover {
+    color: var(--ti-green);
+    transform: translateX(5px);
+}
+
+.label {
+    font-size: 12px;
+    color: var(--cinza-escuro);
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.social-icons {
+    display: flex;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.social-icons i {
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: var(--cinza-claro);
+}
+
+.social-icons i:hover {
+    color: var(--branco-puro);
+    transform: scale(1.2);
+}
+
+.bottom-bar {
+    max-width: 1300px;
+    margin: 60px auto 0;
+    padding-top: 40px;
+    border-top: 1px solid var(--borda);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-footer {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--branco-puro);
+}
+
+.copy { 
+    font-size: 12px; 
+    color: var(--cinza-escuro); 
+    line-height: 1.6;
+    text-align: right;
+    margin: 0;
+}
+
+/* Responsividade do Rodapé para celular */
+@media (max-width: 900px) {
+    .bottom-bar { flex-direction: column; text-align: center; gap: 20px; }
+    .copy { text-align: center; }
+}
+        :root {
+            --ti-green: #A3E635;
+            --ti-green-dark: #65a30d;
+            --black-bg: #050505;
+            --dark-gray: #111111;
+            --deep-black: #000000;
+            --white: #FFFFFF;
+            --off-white: #f4f4f5; /* Fundo super claro para a lista de perguntas */
+            --gray-text: #a1a1aa;
+            --nav-height: 90px;
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background-color: var(--off-white);
+            color: var(--deep-black);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- ANIMAÇÕES SUAVES --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .animate-fade-up { opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+        .animate-fade-left { opacity: 0; animation: fadeInLeft 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+        .animate-fade-right { opacity: 0; animation: fadeInRight 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+
+        /* --- HEADER PRINCIPAL (MEGA MENU) --- */
+        header {
+            background-color: var(--black-bg);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-container {
+            max-width: 1300px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; height: var(--nav-height);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-area img { height: 60px; }
+
+        .nav-links { display: flex; gap: 5px; height: 100%; align-items: center; }
+        .nav-item-wrapper { height: 100%; display: flex; align-items: center; position: relative; }
+        
+        .nav-link {
+            color: var(--white); text-decoration: none; font-size: 0.95rem; font-weight: 600;
+            opacity: 0.7; padding: 0 15px; height: 100%; display: flex; align-items: center; gap: 6px;
+            transition: 0.3s; cursor: pointer;
+        }
+        
+        .nav-item-wrapper:hover .nav-link { opacity: 1; color: var(--ti-green); }
+
+        /* MEGA MENU T.I BANK */
+        .mega-menu-brand {
+            position: absolute; top: var(--nav-height); left: 50%; transform: translateX(-50%) translateY(-15px);
+            background: #f0f1f5; width: 950px; padding: 40px; border-radius: 0 0 24px 24px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8); visibility: hidden; opacity: 0; 
+            transition: var(--transition); display: flex; gap: 40px; pointer-events: none; cursor: default;
+        }
+        .nav-item-wrapper:hover .mega-menu-brand { visibility: visible; opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+        .brand-menu-left { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+        .brand-menu-img { width: 100%; height: 140px; object-fit: cover; border-radius: 16px; margin-bottom: 5px; }
+        .brand-menu-left h3 { font-size: 1.8rem; font-weight: 700; color: #111; letter-spacing: -0.5px; }
+        .brand-menu-left p { font-size: 0.95rem; color: #444; line-height: 1.5; font-weight: 500; }
+        .brand-menu-link { color: var(--ti-green-dark); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px; transition: 0.3s; margin-top: 5px; font-size: 0.95rem; }
+        .brand-menu-link:hover { color: #000; }
+        .brand-menu-right { flex: 1.4; display: grid; grid-template-columns: 1fr 1fr; gap: 15px 30px; align-content: start; }
+        .brand-menu-item { text-decoration: none; color: #111; font-size: 0.95rem; font-weight: 600; transition: color 0.2s; display: inline-block; }
+        .brand-menu-item:hover { color: var(--ti-green-dark); }
+
+        /* MEGA MENU SEGURANÇA */
+        .mega-menu-security {
+            position: absolute; top: var(--nav-height); left: 50%; transform: translateX(-50%) translateY(-15px);
+            background: #f0f1f5; width: 900px; padding: 40px; border-radius: 0 0 24px 24px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8); visibility: hidden; opacity: 0; 
+            transition: var(--transition); display: flex; gap: 50px; pointer-events: none; cursor: default;
+        }
+        .nav-item-wrapper:hover .mega-menu-security { visibility: visible; opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+        .sec-menu-left { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+        .sec-menu-img-box { background-color: var(--white); border-radius: 20px; padding: 20px; display: flex; justify-content: center; align-items: center; height: 180px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .sec-menu-img-box img { height: 100px; width: auto; animation: float-menu 3s ease-in-out infinite; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1)); }
+        @keyframes float-menu { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+        .sec-menu-left h3 { font-size: 1.8rem; font-weight: 700; color: #111; }
+        .sec-menu-left p { font-size: 1rem; color: #444; line-height: 1.4; font-weight: 500; }
+        .sec-menu-link { color: var(--ti-green-dark); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px; transition: 0.3s; }
+        .sec-menu-link:hover { color: #000; }
+        .sec-menu-right { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-content: start; padding-top: 15px; }
+        .sec-menu-item { text-decoration: none; color: #111; font-size: 1.2rem; font-weight: 600; transition: color 0.2s; display: inline-block; }
+        .sec-menu-item:hover { color: var(--ti-green-dark); }
+
+        .auth-buttons { display: flex; align-items: center; }
+        .btn-primary-small {
+            background: var(--ti-green); color: #000; padding: 12px 25px; 
+            border-radius: 50px; font-weight: 700; border: none; cursor: pointer; transition: 0.3s;
+        }
+        .btn-primary-small:hover { transform: scale(1.05); }
+
+        /* --- SUB-HEADER ESCURO PARA DENÚNCIAS --- */
+        .sub-header {
+            background-color: var(--dark-gray);
+            margin-top: var(--nav-height); 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sub-nav-container {
+            max-width: 1300px; margin: 0 auto; padding: 0 5%;
+            height: 70px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .sub-title { font-weight: 700; font-size: 1.1rem; color: var(--white); display: flex; align-items: center; }
+        .sub-title span { font-weight: 400; color: var(--gray-text); font-size: 0.85rem; margin-left: 10px; padding-left: 10px; border-left: 1px solid #333;}
+        
+        .sub-links { display: flex; gap: 20px; align-items: center; }
+        .sub-links a.simple-link { text-decoration: none; color: var(--white); font-size: 0.85rem; font-weight: 600; transition: 0.2s; opacity: 0.7;}
+        .sub-links a.simple-link:hover, .sub-links a.simple-link.active { color: var(--ti-green); opacity: 1;}
+
+        .btn-outline {
+            background: transparent; border: 1px solid var(--white); color: var(--white);
+            padding: 8px 20px; border-radius: 50px; font-weight: 600; font-size: 0.85rem;
+            cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-outline:hover { background: var(--white); color: var(--black-bg); }
+
+        /* --- TÍTULO DA PÁGINA (HERO FAQ) --- */
+        .faq-header {
+            background-color: var(--black-bg);
+            padding-top: 80px;
+            padding-bottom: 80px;
+            padding-inline: 5%;
+            text-align: left;
+        }
+
+        .faq-header-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-header h1 {
+            color: var(--white);
+            font-size: 3rem; /* Aumentei um pouco para dar mais destaque */
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        /* --- LISTA DE PERGUNTAS (ACCORDION) --- */
+        .faq-section {
+            padding: 60px 5% 120px;
+            background-color: var(--off-white);
+            min-height: 50vh;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #d4d4d8; 
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            padding: 25px 0;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--deep-black);
+            cursor: pointer;
+            text-align: left;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: #333;
+        }
+
+        .faq-question i {
+            color: var(--deep-black);
+            transition: transform 0.3s ease;
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Estado Ativo (Aberto) */
+        .faq-question.active {
+            font-weight: 700;
+            color: var(--ti-green-dark);
+        }
+
+        .faq-question.active i {
+            transform: rotate(45deg); 
+            color: var(--ti-green-dark);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-answer-inner {
+            padding-bottom: 30px;
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* --- FOOTER --- */
+        .site-footer {
+            background-color: var(--white);
+            color: var(--deep-black);
+            padding: 70px 5% 30px;
+            border-top: 1px solid #e5e7eb;
+            margin-top: auto;
+        }
+
+        .footer-container { max-width: 1300px; margin: 0 auto; }
+        
+        .footer-top {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        .footer-logos { display: flex; align-items: center; gap: 30px; }
+        .footer-logo-img { height: 50px; filter: grayscale(100%) brightness(0); }
+        
+        .footer-divider { width: 1px; height: 50px; background-color: #d1d5db; }
+        
+        .cs-logo { display: flex; align-items: center; gap: 12px; color: #1e3a8a; }
+        .cs-logo i { width: 36px; height: 36px; stroke-width: 2.5; }
+        .cs-text { display: flex; flex-direction: column; }
+        .cs-text strong { font-size: 1.2rem; line-height: 1.1; font-weight: 800; }
+        .cs-text span { font-size: 0.65rem; font-weight: 700; color: #6b7280; letter-spacing: 0.5px; margin-top: 3px; }
+
+        .footer-links { display: flex; flex-direction: column; gap: 15px; }
+        .footer-links a {
+            color: var(--deep-black); text-decoration: none; font-size: 0.95rem; font-weight: 700;
+            transition: 0.2s;
+        }
+        .footer-links a:hover { color: var(--ti-green-dark); }
+
+        .footer-bottom {
+            border-top: 1px solid #e5e7eb; padding-top: 30px; text-align: center;
+        }
+        .footer-bottom p { font-size: 0.8rem; color: #9ca3af; font-weight: 500; }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 900px) {
+            .nav-links, .auth-buttons, .sub-links { display: none; }
+            .faq-header h1 { font-size: 2.2rem; }
+            .faq-question { font-size: 1.05rem; }
+            .footer-top { flex-direction: column; align-items: center; gap: 50px; text-align: center; }
+            .footer-logos { flex-direction: column; gap: 20px; }
+            .footer-divider { width: 80px; height: 1px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <a href="index.html"><img src="logo.png" alt="T.I BANK"></a>
+            </div>
+            
+            <nav class="nav-links">
+                <div class="nav-item-wrapper">
+                    <a class="nav-link">T.I BANK <i data-lucide="chevron-down"></i></a>
+                    <div class="mega-menu-brand">
+                        <div class="brand-menu-left">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=400" alt="App T.I Bank" class="brand-menu-img">
+                            <h3>T.I BANK</h3>
+                            <p>Conta com rendimento de 100% do CDI, cartão completo sem anuidade e empréstimos para cada momento da sua vida financeira.</p>
+                            <a href="index.html" class="brand-menu-link">Conheça o T.I BANK <i data-lucide="chevron-right"></i></a>
+                        </div>
+                        
+                        <div class="brand-menu-right">
+                            <a href="conta.html" class="brand-menu-item">Conta do T.I BANK</a>
+                            <a href="conta-menores.html" class="brand-menu-item">Conta para menores</a>
+                            <a href="cartao.html" class="brand-menu-item">Cartão do T.I BANK</a>
+                            <a href="tibank-mais.html" class="brand-menu-item">T.I BANK+</a>
+                            <a href="emprestimo.html" class="brand-menu-item">Empréstimos</a>
+                            <a href="caixinhas.html" class="brand-menu-item">Caixinhas</a>
+                            <a href="investimentos.html" class="brand-menu-item">Investimentos</a>
+                            <a href="seguros.html" class="brand-menu-item">Seguros</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item-wrapper">
+                    <a class="nav-link">Segurança <i data-lucide="chevron-down"></i></a>
+                    <div class="mega-menu-security">
+                        <div class="sec-menu-left">
+                            <div class="sec-menu-img-box">
+                                <img src="cofre.png" alt="Cofre de Segurança">
+                            </div>
+                            <h3>Segurança</h3>
+                            <p>Estamos aqui para te dar suporte completo e garantir a proteção do seu dinheiro e dos seus dados.</p>
+                            <a href="#" class="sec-menu-link">Conheça as soluções de segurança <i data-lucide="chevron-right"></i></a>
+                        </div>
+                        
+                        <div class="sec-menu-right">
+                            <a href="central.html" class="sec-menu-item">Central de Proteção</a>
+                            <a href="me-roubaram.html" class="sec-menu-item">Me Roubaram</a>
+                            <a href="denuncias.html" class="sec-menu-item">Canal de Denúncias</a>
+                            <a href="sac.html" class="sec-menu-item">Canais de atendimento</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item-wrapper"><a href="sobre-nos.html" class="nav-link">Sobre nós</a></div>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="login.html" style="color:var(--ti-green); background:none; border:none; margin-right:15px; cursor:pointer; text-decoration: none; font-weight: 600; font-size: 1rem;">Login</a>
+                <button class="btn-primary-small" onclick="window.location.href='cadastro.html'">Abrir conta</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="sub-header">
+        <div class="sub-nav-container">
+            <div class="sub-title">Canal de Denúncias <span>by Contato Seguro</span></div>
+            <div class="sub-links">
+                <a href="sobre-o-canal.html" class="simple-link">Sobre o Canal</a>
+                <a href="duvidas-frequentes.html" class="simple-link active">Dúvidas frequentes</a>
+                <a href="fazer-denuncia.html" class="btn-outline">Fazer denúncia</a>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="faq-header">
+            <div class="faq-header-container">
+                <h1 class="animate-fade-up">Dúvidas Frequentes</h1>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="faq-container">
+                
+                <div class="faq-item animate-fade-up delay-1">
+                    <button class="faq-question">
+                        O que é o Canal? 
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Este Canal é dedicado exclusivamente à recepção de denúncias relacionadas a possíveis tentativas de golpes envolvendo o nome do T.I BANK na internet, redes sociais, aplicativos de mensagens ou qualquer outro meio.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-fade-up delay-2">
+                    <button class="faq-question">
+                        Por que ele existe? 
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            O Canal foi criado para atuar na identificação preventiva de tipos cada vez mais comuns de golpes, com o objetivo de evitar a sua concretização. Para que isso seja possível, sua denúncia é fundamental!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-fade-up delay-3">
+                    <button class="faq-question">
+                        Quais tipos de tentativas de golpes eu posso denunciar pelo Canal? 
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Você pode denunciar perfis falsos nas redes sociais, sites fraudulentos se passando pelo T.I BANK, contatos falsos por WhatsApp ou SMS oferecendo empréstimos, e boletos adulterados.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-fade-up delay-4">
+                    <button class="faq-question">
+                        Preciso ter provas para denunciar a tentativa de golpe? 
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Sim, é muito importante fornecer evidências. Prints de conversas, links de perfis falsos, números de telefone, chaves PIX suspeitas ou PDFs de boletos falsos ajudam nossa equipe a investigar e derrubar a fraude mais rapidamente.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-fade-up delay-5">
+                    <button class="faq-question">
+                        Caí em um golpe e transferi o dinheiro para o golpista. O que devo fazer? 
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Neste caso, <strong>este canal não é o caminho correto</strong>. Você deve entrar em contato imediatamente com o SAC através do número <strong>4020-0185</strong> ou pelo chat do aplicativo oficial para solicitar o bloqueio cautelar e iniciar o processo de contestação (MED).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-fade-up delay-6">
+                    <button class="faq-question">
+                        É possível acompanhar o andamento da minha denúncia? 
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Após realizar a denúncia de forma identificada, você receberá um protocolo. Com ele, você poderá entrar em contato com nossa equipe de segurança para verificar o status da análise.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-fade-up delay-6">
+                    <button class="faq-question">
+                        Escolhi me identificar na realização da denúncia. Como os meus dados serão tratados? 
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Seus dados serão tratados com absoluto sigilo, respeitando rigorosamente a LGPD (Lei Geral de Proteção de Dados). Eles serão usados apenas internamente pela equipe de prevenção a fraudes para comunicação, caso sejam necessárias mais informações sobre a sua denúncia.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-fade-up delay-6">
+                    <button class="faq-question">
+                        O que acontecerá com a minha denúncia? 
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Ela será enviada diretamente para a nossa equipe especializada em inteligência contra fraudes. As informações e provas enviadas serão analisadas para que possamos tomar as medidas legais e tecnológicas cabíveis, como o bloqueio de contas laranjas e a derrubada de sites falsos.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-logos">
+                    <img src="logo.png" alt="T.I BANK" class="footer-logo-img">
+                    <div class="footer-divider"></div>
+                    <div class="cs-logo">
+                        <i data-lucide="shield-check"></i>
+                        <div class="cs-text">
+                            <strong>Contato<br>Seguro</strong>
+                            <span>CANAL DE DENÚNCIAS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="sobre-o-canal.html">Conheça o Canal de Denúncias</a>
+                    <a href="sobre-o-canal.html">Sobre o Canal</a>
+                    <a href="duvidas-frequentes.html">Dúvidas frequentes</a>
+                    <a href="sac.html">SAC</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Copyright 2026 - Todos os direitos reservados | administrado por Contato Seguro</p>
+            </div>
+        </div>
+    </footer>
+    <footer>
+    <div class="footer-grid">
+        <div class="column">
+            <h4>Transparência</h4>
+            <a href="#">Política de privacidade</a>
+            <a href="segurança.html">Política de segurança</a>
+            <a href="termos.html">Termos de Uso</a>
+            <a href="relatorios.html">Relatórios financeiros</a>
+        </div>
+
+        <div class="column">
+            <h4>Explorar</h4>
+            <a href="blog.html">Blog</a>
+            <a href="comunidade.html">Comunidade do T.I</a>
+            <a href="trabalhe.html">Trabalhe com a gente</a>
+        </div>
+
+        <div class="column">
+            <h4>Atendimento</h4>
+            <span class="label">Capitais</span>
+            <p>4020 0185</p>
+            <span class="label">Demais áreas</span>
+            <p>0800 591 2117</p>
+        </div>
+
+        <div class="column">
+            <h4>Ouvidoria</h4>
+            <span class="label">Segunda a Sexta</span>
+            <p>0800 887 0463</p>
+            
+            <div class="social-icons">
+                <i class="fab fa-linkedin-in"></i>
+                <i class="fab fa-youtube" onclick="window.open('https://youtu.be/Z8ZnT-ZOD2E')"></i>
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram" onclick="window.open('https://www.instagram.com/ti.senac.sti')"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-bar">
+        <div class="brand-footer">T.I BANK</div>
+        <p class="copy">
+            &copy; 2026 T.I Bank S.A. CNPJ 18.236.120/0001-58.<br>
+            Rua da Cajazeira, 1024 - SANTA INÊS, MA
+        </p>
+    </div>
+</footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Lógica do Accordion (Sanfona) para as Dúvidas Frequentes
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const isActive = question.classList.contains('active');
+                
+                // Fechar todas as outras abertas para um visual mais limpo (Opcional, mas recomendado)
+                faqQuestions.forEach(q => {
+                    q.classList.remove('active');
+                    q.nextElementSibling.style.maxHeight = null;
+                });
+
+                if (!isActive) {
+                    question.classList.add('active');
+                    const answer = question.nextElementSibling;
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

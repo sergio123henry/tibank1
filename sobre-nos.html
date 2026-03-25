@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre - TI Bank Premium</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+/* ==========================================
+   VARIÁVEIS E RESET
+   ========================================== */
+:root {
+  --verde:#9EFF00;
+  --bg:#0a0a0a;
+  --card:#141414;
+  --text:#f5f5f5;
+  --divider:#222;
+  
+  /* Cores do Rodapé */
+  --fundo-footer: #000000;
+  --branco-puro: #FFFFFF;
+  --cinza-claro: #E0E0E0;
+  --cinza-escuro: #666666;
+  --borda: #333333;
+  --ti-green: #A3E635; 
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Segoe UI, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+header{
+  padding:20px 0;
+  border-bottom:1px solid var(--divider);
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo img{width:40px}
+.logo h1{color:var(--verde)}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:20px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* ==========================================
+   HERO E CONTEÚDO SOBRE
+   ========================================== */
+.hero{
+  text-align:center;
+  padding:80px 0;
+}
+
+.hero h2{
+  font-size:48px;
+}
+
+.hero span{color:var(--verde)}
+
+.hero p{
+  color:#aaa;
+  margin-top:15px;
+  font-size:1.2rem;
+}
+
+.historia{
+  display:flex;
+  align-items:center;
+  gap:40px;
+  padding:100px 0;
+  flex-wrap:wrap;
+}
+
+.historia img{
+  width:450px;
+  border-radius:15px;
+}
+
+.historia-text{
+  max-width:600px;
+}
+
+.historia-text h3{
+  color:var(--verde);
+  font-size:36px;
+  margin-bottom:20px;
+}
+
+.historia-text p{
+  color:#aaa;
+  line-height:1.8;
+  font-size:1.1rem;
+}
+
+.numeros{
+  display:flex;
+  justify-content:space-around;
+  padding:60px 0;
+  text-align:center;
+  flex-wrap:wrap;
+}
+
+.numeros div{
+  margin:20px;
+}
+
+.numeros h3{
+  color:var(--verde);
+  font-size:32px;
+}
+
+.divider{
+  height:2px;
+  background:var(--divider);
+  margin:60px 0;
+  border-radius:2px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:60px 0;
+}
+
+.card{
+  background:var(--card);
+  padding:25px;
+  border-radius:12px;
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+.card:hover{
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(0,255,0,0.35);
+  border:1px solid var(--verde);
+}
+
+.card h3{
+  color:var(--verde);
+}
+
+.equipe{
+  text-align:center;
+  padding:60px 0;
+}
+
+.equipe h2{
+  font-size:36px;
+  color:var(--verde);
+  margin-bottom:40px;
+}
+
+.equipe-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:25px;
+  justify-items:center;
+}
+
+.membro{
+  perspective:1000px;
+  width:100%;
+  max-width:250px;
+}
+
+.membro-inner{
+  position:relative;
+  width:100%;
+  min-height:320px;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.membro:hover .membro-inner{
+  transform: rotateY(180deg);
+}
+
+.membro-front, .membro-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:12px;
+}
+
+.membro-front{
+  background:var(--card);
+  padding:20px;
+  text-align:center;
+}
+
+.membro-front img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+.membro-front h4{
+  color:var(--verde);
+  margin-bottom:5px;
+}
+
+.membro-front p{
+  color:#aaa;
+  margin-bottom:0;
+}
+
+.membro-back{
+  background:var(--card);
+  color:#aaa;
+  transform:rotateY(180deg);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+  font-size:0.95rem;
+  line-height:1.4;
+  border:1px solid var(--verde);
+}
+
+.fade{
+  opacity:0;
+  transform:translateY(20px);
+  transition:0.6s;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ==========================================
+   RODAPÉ GLOBAL (HIGH CONTRAST)
+   ========================================== */
+footer {
+    padding: 80px 10%;
+    border-top: 2px solid var(--borda);
+    background-color: var(--fundo-footer);
+    margin-top: 60px;
+    text-align: left; /* Garante o alinhamento à esquerda */
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.column h4 {
+    color: var(--branco-puro);
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.column a, .column p {
+    display: block;
+    color: var(--cinza-claro);
+    text-decoration: none;
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.column a:hover {
+    color: var(--ti-green);
+    transform: translateX(5px);
+}
+
+.label {
+    font-size: 12px;
+    color: var(--cinza-escuro);
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.social-icons {
+    display: flex;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.social-icons i {
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: var(--cinza-claro);
+}
+
+.social-icons i:hover {
+    color: var(--branco-puro);
+    transform: scale(1.2);
+}
+
+.bottom-bar {
+    max-width: 1300px;
+    margin: 60px auto 0;
+    padding-top: 40px;
+    border-top: 1px solid var(--borda);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-footer {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--branco-puro);
+}
+
+.copy { 
+    font-size: 12px; 
+    color: var(--cinza-escuro); 
+    line-height: 1.6;
+    text-align: right;
+    margin: 0;
+}
+
+@media(max-width:768px){
+  .historia{
+    flex-direction:column;
+    text-align:center;
+  }
+  .historia img{
+    width:100%;
+  }
+  .bottom-bar { flex-direction: column; text-align: center; gap: 20px; }
+  .copy { text-align: center; }
+  footer { text-align: center; } /* Centraliza no celular para ficar bonito */
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container top">
+    <div class="logo">
+      <img src="logo.png" alt="Logo TI Bank">
+      <h1>TI Bank</h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero fade">
+  <h2>Mais que um banco. <span>Uma revolução digital.</span></h2>
+  <p>Transformando a relação das pessoas com o dinheiro e oferecendo experiências financeiras inteligentes.</p>
+</section>
+
+<section class="container historia fade">
+  <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=500" alt="História TI Bank">
+
+  <div class="historia-text">
+    <h3>Nossa História</h3>
+    <p>
+      O TI Bank nasceu para simplificar e modernizar o sistema financeiro. Criado por especialistas em tecnologia, sempre priorizamos inovação, segurança e simplicidade. Desde o início, nossa missão foi transformar a experiência do cliente, com atendimento humanizado e soluções digitais intuitivas.<br><br>
+      Hoje impactamos milhares de clientes diariamente, mantendo nossa essência digital e voltada para resultados confiáveis e transparentes. Acreditamos que a tecnologia deve servir às pessoas, facilitando cada interação financeira de forma segura e agradável.
+    </p>
+  </div>
+</section>
+
+<section class="numeros fade">
+  <div>
+    <h3>+500K</h3>
+    <p>Clientes</p>
+  </div>
+  <div>
+    <h3>+1M</h3>
+    <p>Transações/mês</p>
+  </div>
+  <div>
+    <h3>99.9%</h3>
+    <p>Segurança</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="container grid fade">
+  <div class="card">
+    <h3>Missão</h3>
+    <p>Facilitar a vida financeira com tecnologia e segurança, colocando o cliente em primeiro lugar.</p>
+  </div>
+
+  <div class="card">
+    <h3>Visão</h3>
+    <p>Ser referência em banco digital e excelência no atendimento personalizado.</p>
+  </div>
+
+  <div class="card">
+    <h3>Valores</h3>
+    <p>Transparência, inovação, confiança, responsabilidade e excelência.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="container equipe fade">
+  <h2>Nossa Equipe</h2>
+
+  <div class="equipe-grid">
+    <div class="membro">
+      <div class="membro-inner">
+        <div class="membro-front">
+          <img src="https://media.istockphoto.com/id/1354173396/photo/studio-portrait-of-a-confident-young-businessman-standing-with-his-arms-crossed-against-a.jpg?s=612x612&w=0&k=20&c=CZZVzAhXvWiiIuG7152B_lmuUzvHEiY6xDixTDZLzJ8=" alt="Lucas Silva">
+          <h4>Lucas Silva</h4>
+          <p>CEO</p>
+        </div>
+        <div class="membro-back">
+          <p>Lucas lidera nossa visão estratégica e inovação digital, garantindo excelência em todos os serviços.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="membro">
+      <div class="membro-inner">
+        <div class="membro-front">
+          <img src="https://media.istockphoto.com/id/1391590174/de/foto/selbstbewusste-gesch%C3%A4ftsfrau-im-modernen-b%C3%BCro.jpg?s=170667a&w=0&k=20&c=6FEzUnORbBj7GW1L8H6Kut5bP8RIUe7BLYQW9Xdo-n0=" alt="Ana Costa">
+          <h4>Ana Costa</h4>
+          <p>CTO</p>
+        </div>
+        <div class="membro-back">
+          <p>Ana é responsável pela arquitetura tecnológica e pela implementação de soluções digitais seguras.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="membro">
+      <div class="membro-inner">
+        <div class="membro-front">
+          <img src="https://ige.unicamp.br/sites/portal8.ige.unicamp.br.portal/files/styles/foto_pagina_de_pessoa_600x800/public/pictures/2024-12/diego-rafael-de-moraes-silva.jpg?h=2c98c8ba&itok=cUh2UaH0" alt="Rafael Souza">
+          <h4>Rafael Souza</h4>
+          <p>Financeiro</p>
+        </div>
+        <div class="membro-back">
+          <p>Rafael coordena nossas operações financeiras e garante a máxima transparência para nossos clientes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="membro">
+      <div class="membro-inner">
+        <div class="membro-front">
+          <img src="https://frios.com.mx/wp-content/uploads/2020/10/FriosLink-mob-ene2024.jpg" alt="Beatriz Lima">
+          <h4>Beatriz Lima</h4>
+          <p>Analista Financeiro</p>
+        </div>
+        <div class="membro-back">
+          <p>Beatriz monitora relatórios e análises, garantindo eficiência e precisão em cada operação.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div class="column">
+            <h4>Transparência</h4>
+            <a href="#">Política de privacidade</a>
+            <a href="segurança.html">Política de segurança</a>
+            <a href="termos.html">Termos de Uso</a>
+            <a href="relatorios.html">Relatórios financeiros</a>
+        </div>
+
+        <div class="column">
+            <h4>Explorar</h4>
+            <a href="blog.html">Blog</a>
+            <a href="comunidade.html">Comunidade do T.I</a>
+            <a href="trabalhe.html">Trabalhe com a gente</a>
+        </div>
+
+        <div class="column">
+            <h4>Atendimento</h4>
+            <span class="label">Capitais</span>
+            <p>4020 0185</p>
+            <span class="label">Demais áreas</span>
+            <p>0800 591 2117</p>
+        </div>
+
+        <div class="column">
+            <h4>Ouvidoria</h4>
+            <span class="label">Segunda a Sexta</span>
+            <p>0800 887 0463</p>
+            
+            <div class="social-icons">
+                <i class="fab fa-linkedin-in"></i>
+                <i class="fab fa-youtube" onclick="window.open('https://youtu.be/Z8ZnT-ZOD2E')"></i>
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram" onclick="window.open('https://www.instagram.com/ti.senac.sti')"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-bar">
+        <div class="brand-footer">T.I BANK</div>
+        <p class="copy">
+            &copy; 2026 T.I Bank S.A. CNPJ 18.236.120/0001-58.<br>
+            Rua da Cajazeira, 1024 - SANTA INÊS, MA
+        </p>
+    </div>
+</footer>
+
+<script>
+const f = document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+  f.forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-50){
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

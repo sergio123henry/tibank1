@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazer Denúncia | T.I BANK</title>
+   
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --ti-green: #A3E635;
+            --ti-green-dark: #65a30d;
+            --black-bg: #050505;
+            --dark-gray: #111111;
+            --deep-black: #000000;
+            --white: #FFFFFF;
+            --gray-light: #f4f4f5;
+            --gray-text: #71717a;
+            --border-color: #e5e7eb;
+            --red-alert: #dc2626;
+            --nav-height: 90px;
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background-color: var(--white);
+            color: var(--deep-black);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMAÇÕES SUAVES --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-up { 
+            opacity: 0; 
+            animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; 
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+
+        /* --- HEADER PRINCIPAL (MEGA MENU) --- */
+        header {
+            background-color: var(--black-bg);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-container {
+            max-width: 1300px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; height: var(--nav-height);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-area img { height: 60px; }
+
+        .nav-links { display: flex; gap: 5px; height: 100%; align-items: center; }
+        .nav-item-wrapper { height: 100%; display: flex; align-items: center; position: relative; }
+        
+        .nav-link {
+            color: var(--white); text-decoration: none; font-size: 0.95rem; font-weight: 600;
+            opacity: 0.7; padding: 0 15px; height: 100%; display: flex; align-items: center; gap: 6px;
+            transition: 0.3s; cursor: pointer;
+        }
+        
+        .nav-item-wrapper:hover .nav-link { opacity: 1; color: var(--ti-green); }
+
+        /* MEGA MENU T.I BANK */
+        .mega-menu-brand {
+            position: absolute; top: var(--nav-height); left: 50%; transform: translateX(-50%) translateY(-15px);
+            background: #f0f1f5; width: 950px; padding: 40px; border-radius: 0 0 24px 24px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8); visibility: hidden; opacity: 0; 
+            transition: var(--transition); display: flex; gap: 40px; pointer-events: none; cursor: default;
+        }
+        .nav-item-wrapper:hover .mega-menu-brand { visibility: visible; opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+        .brand-menu-left { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+        .brand-menu-img { width: 100%; height: 140px; object-fit: cover; border-radius: 16px; margin-bottom: 5px; }
+        .brand-menu-left h3 { font-size: 1.8rem; font-weight: 700; color: #111; letter-spacing: -0.5px; }
+        .brand-menu-left p { font-size: 0.95rem; color: #444; line-height: 1.5; font-weight: 500; }
+        .brand-menu-link { color: var(--ti-green-dark); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px; transition: 0.3s; margin-top: 5px; font-size: 0.95rem; }
+        .brand-menu-link:hover { color: #000; }
+        .brand-menu-right { flex: 1.4; display: grid; grid-template-columns: 1fr 1fr; gap: 15px 30px; align-content: start; }
+        .brand-menu-item { text-decoration: none; color: #111; font-size: 0.95rem; font-weight: 600; transition: color 0.2s; display: inline-block; }
+        .brand-menu-item:hover { color: var(--ti-green-dark); }
+
+        /* MEGA MENU SEGURANÇA */
+        .mega-menu-security {
+            position: absolute; top: var(--nav-height); left: 50%; transform: translateX(-50%) translateY(-15px);
+            background: #f0f1f5; width: 900px; padding: 40px; border-radius: 0 0 24px 24px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8); visibility: hidden; opacity: 0; 
+            transition: var(--transition); display: flex; gap: 50px; pointer-events: none; cursor: default;
+        }
+        .nav-item-wrapper:hover .mega-menu-security { visibility: visible; opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+        .sec-menu-left { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+        .sec-menu-img-box { background-color: var(--white); border-radius: 20px; padding: 20px; display: flex; justify-content: center; align-items: center; height: 180px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .sec-menu-img-box img { height: 100px; width: auto; animation: float-menu 3s ease-in-out infinite; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1)); }
+        @keyframes float-menu { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+        .sec-menu-left h3 { font-size: 1.8rem; font-weight: 700; color: #111; }
+        .sec-menu-left p { font-size: 1rem; color: #444; line-height: 1.4; font-weight: 500; }
+        .sec-menu-link { color: var(--ti-green-dark); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px; transition: 0.3s; }
+        .sec-menu-link:hover { color: #000; }
+        .sec-menu-right { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-content: start; padding-top: 15px; }
+        .sec-menu-item { text-decoration: none; color: #111; font-size: 1.2rem; font-weight: 600; transition: color 0.2s; display: inline-block; }
+        .sec-menu-item:hover { color: var(--ti-green-dark); }
+
+        .auth-buttons { display: flex; align-items: center; }
+        .btn-primary-small {
+            background: var(--ti-green); color: #000; padding: 12px 25px; 
+            border-radius: 50px; font-weight: 700; border: none; cursor: pointer; transition: 0.3s;
+        }
+        .btn-primary-small:hover { transform: scale(1.05); }
+
+        /* --- SUB-HEADER ESCURO PARA DENÚNCIAS --- */
+        .sub-header {
+            background-color: var(--dark-gray);
+            margin-top: var(--nav-height); 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sub-nav-container {
+            max-width: 1300px; margin: 0 auto; padding: 0 5%;
+            height: 70px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .sub-title { font-weight: 700; font-size: 1.1rem; color: var(--white); display: flex; align-items: center; }
+        .sub-title span { font-weight: 400; color: #a1a1aa; font-size: 0.85rem; margin-left: 10px; padding-left: 10px; border-left: 1px solid #333;}
+        
+        .sub-links { display: flex; gap: 20px; align-items: center; }
+        .sub-links a.simple-link { text-decoration: none; color: var(--white); font-size: 0.85rem; font-weight: 600; transition: 0.2s; opacity: 0.7;}
+        .sub-links a.simple-link:hover, .sub-links a.simple-link.active { color: var(--ti-green); opacity: 1;}
+
+        .btn-outline {
+            background: var(--ti-green); border: 1px solid var(--ti-green); color: var(--black-bg);
+            padding: 8px 20px; border-radius: 50px; font-weight: 600; font-size: 0.85rem;
+            cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+
+        /* --- CONTEÚDO PRINCIPAL --- */
+        main {
+            flex: 1;
+            padding-top: 60px;
+        }
+
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 5% 40px;
+        }
+
+        /* Caixa de Atenção */
+        .info-box {
+            background-color: var(--gray-light);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+            color: #4b5563; 
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .info-box strong { color: #000; }
+
+        /* Grupos de Input */
+        .input-group { margin-bottom: 45px; }
+
+        .input-group label {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #111;
+            line-height: 1.3;
+        }
+
+        .input-group p {
+            font-size: 0.95rem;
+            color: var(--gray-text);
+            margin-bottom: 15px;
+            margin-top: -10px;
+        }
+
+        .field {
+            width: 100%;
+            padding: 20px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            color: #333;
+            background-color: var(--white);
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .field:focus { border-color: var(--ti-green); box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.1); }
+
+        textarea.field { resize: vertical; min-height: 150px; }
+
+        /* Select Wrapper */
+        .select-wrapper { position: relative; }
+        .select-wrapper::after {
+            content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+            pointer-events: none; opacity: 0.5;
+        }
+        select.field { appearance: none; }
+
+        /* Scopo e Avisos Finais */
+        .scope-reminders { margin: 60px 0; color: #555; font-size: 1.05rem; line-height: 1.6; }
+        .scope-reminders p { margin-bottom: 25px; }
+        .scope-reminders strong { color: #111; font-weight: 700; }
+
+        /* Cloudflare Box */
+        .cloudflare-wrapper { display: flex; justify-content: center; margin-bottom: 40px; }
+        .cf-box {
+            border: 1.5px solid #e5e7eb; border-radius: 8px; padding: 12px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+            width: 100%; max-width: 400px; background-color: #fcfcfc;
+        }
+        .cf-left { display: flex; align-items: center; gap: 12px; }
+        .cf-left i { width: 28px; height: 28px; color: #16a34a; }
+        .cf-left span { font-weight: 500; color: #333; font-size: 1.1rem; }
+        .cf-right { text-align: right; }
+        .cf-logo-text { font-size: 0.7rem; font-weight: 900; color: #444; display: block; }
+
+        /* --- SEÇÃO LEIA COM ATENÇÃO --- */
+        .attention-section { margin-top: 60px; }
+        .attention-section h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 20px; color: #111; }
+        .attention-section p { color: #555; line-height: 1.6; margin-bottom: 30px; font-size: 1.05rem; }
+
+        .consent-card {
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+            max-width: 500px;
+        }
+        .consent-card:hover { background-color: #fafafa; }
+        .consent-card input { display: none; }
+        
+        .custom-check {
+            width: 26px; height: 26px; border: 2px solid #000; border-radius: 6px;
+            display: flex; align-items: center; justify-content: center; transition: 0.2s;
+            flex-shrink: 0;
+        }
+        .custom-check i, .custom-check svg { color: #000; width: 18px; height: 18px; opacity: 0; transform: scale(0.5); transition: 0.2s; }
+        
+        .consent-card input:checked + .custom-check { background-color: var(--ti-green); border-color: var(--ti-green); }
+        .consent-card input:checked + .custom-check i, .consent-card input:checked + .custom-check svg { opacity: 1; transform: scale(1); }
+
+        .consent-card span { font-size: 1.1rem; font-weight: 500; color: #333; }
+
+        /* --- BARRA DE AÇÃO INFERIOR --- */
+        .action-bar {
+            background-color: var(--gray-light);
+            padding: 40px 5%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid #e5e7eb;
+            margin-top: 40px;
+        }
+
+        .action-container {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .btn-submit {
+            background-color: #9ca3af; /* Cinza claro enquanto desativado */
+            color: var(--white);
+            border: none;
+            padding: 18px 70px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: not-allowed;
+            transition: 0.3s;
+        }
+
+        .btn-submit.active {
+            background-color: var(--black-bg);
+            cursor: pointer;
+        }
+
+        .btn-submit.active:hover { transform: scale(1.05); background-color: var(--ti-green-dark); }
+
+        /* --- FOOTER COMPLETO --- */
+        .site-footer {
+            background-color: var(--white);
+            color: var(--deep-black);
+            padding: 70px 5% 30px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .footer-container { max-width: 1300px; margin: 0 auto; }
+        
+        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 60px; }
+        .footer-logos { display: flex; align-items: center; gap: 30px; }
+        .footer-logo-img { height: 50px; filter: grayscale(100%) brightness(0); }
+        .footer-divider { width: 1px; height: 50px; background-color: #d1d5db; }
+        
+        .cs-logo { display: flex; align-items: center; gap: 12px; color: #1e3a8a; }
+        .cs-logo i { width: 36px; height: 36px; stroke-width: 2.5; }
+        .cs-text { display: flex; flex-direction: column; }
+        .cs-text strong { font-size: 1.2rem; line-height: 1.1; font-weight: 800; }
+        .cs-text span { font-size: 0.65rem; font-weight: 700; color: #6b7280; letter-spacing: 0.5px; margin-top: 3px; }
+
+        .footer-links { display: flex; flex-direction: column; gap: 15px; }
+        .footer-links a { color: var(--deep-black); text-decoration: none; font-size: 0.95rem; font-weight: 700; transition: 0.2s; }
+        .footer-links a:hover { color: var(--ti-green); }
+
+        .footer-bottom { border-top: 1px solid #e5e7eb; padding-top: 30px; text-align: center; }
+        .footer-bottom p { font-size: 0.8rem; color: #9ca3af; font-weight: 500; }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 900px) {
+            .nav-links, .auth-buttons, .sub-links { display: none; }
+            .action-container { justify-content: center; }
+            .btn-submit { width: 100%; }
+            .footer-top { flex-direction: column; align-items: center; gap: 50px; text-align: center; }
+            .footer-logos { flex-direction: column; gap: 20px; }
+            .footer-divider { width: 80px; height: 1px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <a href="index.html"><img src="logo.png" alt="T.I BANK"></a>
+            </div>
+            
+            <nav class="nav-links">
+                <div class="nav-item-wrapper">
+                    <a class="nav-link">T.I BANK <i data-lucide="chevron-down"></i></a>
+                    <div class="mega-menu-brand">
+                        <div class="brand-menu-left">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=400" alt="App T.I Bank" class="brand-menu-img">
+                            <h3>T.I BANK</h3>
+                            <p>Conta com rendimento de 100% do CDI, cartão completo sem anuidade e empréstimos para cada momento da sua vida financeira.</p>
+                            <a href="index.html" class="brand-menu-link">Conheça o T.I BANK <i data-lucide="chevron-right"></i></a>
+                        </div>
+                        <div class="brand-menu-right">
+                            <a href="conta.html" class="brand-menu-item">Conta do T.I BANK</a>
+                            <a href="conta-menores.html" class="brand-menu-item">Conta para menores</a>
+                            <a href="cartao.html" class="brand-menu-item">Cartão do T.I BANK</a>
+                            <a href="tibank-mais.html" class="brand-menu-item">T.I BANK+</a>
+                            <a href="emprestimo.html" class="brand-menu-item">Empréstimos</a>
+                            <a href="caixinhas.html" class="brand-menu-item">Caixinhas</a>
+                            <a href="investimentos.html" class="brand-menu-item">Investimentos</a>
+                            <a href="seguros.html" class="brand-menu-item">Seguros</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item-wrapper">
+                    <a class="nav-link">Segurança <i data-lucide="chevron-down"></i></a>
+                    <div class="mega-menu-security">
+                        <div class="sec-menu-left">
+                            <div class="sec-menu-img-box">
+                                <img src="cofre.png" alt="Cofre de Segurança">
+                            </div>
+                            <h3>Segurança</h3>
+                            <p>Estamos aqui para te dar suporte completo e garantir a proteção do seu dinheiro e dos seus dados.</p>
+                            <a href="#" class="sec-menu-link">Conheça as soluções de segurança <i data-lucide="chevron-right"></i></a>
+                        </div>
+                        <div class="sec-menu-right">
+                            <a href="central.html" class="sec-menu-item">Central de Proteção</a>
+                            <a href="me-roubaram.html" class="sec-menu-item">Me Roubaram</a>
+                            <a href="denuncias.html" class="sec-menu-item">Canal de Denúncias</a>
+                            <a href="sac.html" class="sec-menu-item">Canais de atendimento</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item-wrapper"><a href="sobre-nos.html" class="nav-link">Sobre nós</a></div>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="login.html" style="color:var(--ti-green); background:none; border:none; margin-right:15px; cursor:pointer; text-decoration: none; font-weight: 600; font-size: 1rem;">Login</a>
+                <button class="btn-primary-small" onclick="window.location.href='cadastro.html'">Abrir conta</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="sub-header">
+        <div class="sub-nav-container">
+            <div class="sub-title">Canal de Denúncias <span>by Contato Seguro</span></div>
+            <div class="sub-links">
+                <a href="sobre-o-canal.html" class="simple-link">Sobre o Canal</a>
+                <a href="duvidas-frequentes.html" class="simple-link">Dúvidas frequentes</a>
+                <a href="fazer-denuncia.html" class="btn-outline">Fazer denúncia</a>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="form-container">
+            
+            <div class="info-box animate-fade-up delay-1">
+                <p><strong>ATENÇÃO:</strong> Este canal recebe denúncias de tentativas de golpes envolvendo o T.I BANK.</p>
+                <br>
+                <p>Caso você tenha uma conta no T.I BANK e tenha sido vítima de algum golpe, ligue para <strong>4020-0185</strong>.</p>
+                <br>
+                <p><strong>IMPORTANTE:</strong> este canal não tem a finalidade de recuperar valores perdidos.</p>
+            </div>
+
+            <div class="input-group animate-fade-up delay-2">
+                <label>* Você é cliente do T.I BANK?</label>
+                <div class="select-wrapper">
+                    <select class="field">
+                        <option value="" disabled selected>[selecione]</option>
+                        <option>Sim</option>
+                        <option>Não</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group animate-fade-up delay-3">
+                <label>* Qual irregularidade você gostaria de relatar?</label>
+                <div class="select-wrapper">
+                    <select class="field">
+                        <option value="" disabled selected>[selecione]</option>
+                        <option>Boleto Falso</option>
+                        <option>Perfil Falso</option>
+                        <option>Outros</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group animate-fade-up delay-4">
+                <label>* Qual é o valor total envolvido no golpe?</label>
+                <input type="text" class="field" placeholder="R$ 0,00" id="valor-golpe">
+            </div>
+
+            <div class="input-group animate-fade-up delay-5">
+                <label>* Por favor, descreva a situação ocorrida, explicando com detalhes como ocorreu a tentativa de golpe ou golpe efetivado.</label>
+                <p>Informações da chave pix, número da conta, CPF ou CNPJ, número do boleto falso e valores transferidos, são cruciais para nossa investigação.</p>
+                <textarea class="field" placeholder="Digite seu relato aqui..."></textarea>
+            </div>
+
+            <div class="scope-reminders animate-fade-up delay-6">
+                <p>Este canal é destinado exclusivamente <strong>para receber denúncias de tentativas de golpe utilizando contas do T.I BANK.</strong></p>
+                <p>Caso você seja cliente de <strong>outra instituição financeira</strong>, entre em contato com ela para formalizar um pedido de Contestação de Pagamento.</p>
+            </div>
+
+            <div class="cloudflare-wrapper animate-fade-up delay-6">
+                <div class="cf-box">
+                    <div class="cf-left"><i data-lucide="check-circle"></i> <span>Sucesso!</span></div>
+                    <div class="cf-right"><span class="cf-logo-text">CLOUDFLARE</span></div>
+                </div>
+            </div>
+
+            <div class="attention-section animate-fade-up delay-6">
+                <h2>Leia com atenção</h2>
+                <p>Ao preencher o formulário, você concorda que a Contato Seguro salve e envie as informações prestadas à empresa/organização contratante de seus serviços, possibilitando que medidas sejam tomadas. Para mais informações, acesse a Política de Privacidade.</p>
+
+                <label class="consent-card" for="final-check">
+                    <input type="checkbox" id="final-check">
+                    <div class="custom-check"><i data-lucide="check"></i></div>
+                    <span>Li e concordo com o termo acima</span>
+                </label>
+            </div>
+
+        </div>
+
+        <div class="action-bar animate-fade-up delay-6">
+            <div class="action-container">
+                <button class="btn-submit" id="btn-finalizar" disabled>Finalizar denúncia</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-logos">
+                    <img src="logo.png" alt="T.I BANK" class="footer-logo-img">
+                    <div class="footer-divider"></div>
+                    <div class="cs-logo">
+                        <i data-lucide="shield-check"></i>
+                        <div class="cs-text">
+                            <strong>Contato<br>Seguro</strong>
+                            <span>CANAL DE DENÚNCIAS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="sobre-o-canal.html">Conheça o Canal de Denúncias</a>
+                    <a href="sobre-o-canal.html">Sobre o Canal</a>
+                    <a href="duvidas-frequentes.html">Dúvidas frequentes</a>
+                    <a href="sac.html">SAC</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Copyright 2026 - Todos os direitos reservados | administrado por Contato Seguro</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Máscara de valor (Moeda Brasileira)
+        const inputValor = document.getElementById('valor-golpe');
+        inputValor.addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '');
+            v = (v/100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            e.target.value = v;
+        });
+
+        // Lógica de ativação do botão ao checar o termo de consentimento
+        const check = document.getElementById('final-check');
+        const btn = document.getElementById('btn-finalizar');
+
+        check.addEventListener('change', function() {
+            if (this.checked) {
+                btn.disabled = false;
+                btn.classList.add('active');
+            } else {
+                btn.disabled = true;
+                btn.classList.remove('active');
+            }
+        });
+
+        // Redirecionamento para a página de sucesso (ou próxima etapa)
+        btn.addEventListener('click', () => {
+            if (!btn.disabled) {
+                window.location.href = "sucesso.html"; 
+            }
+        });
+    </script>
+</body>
+</html>

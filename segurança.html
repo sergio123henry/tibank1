@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURITY_PROTOCOL | T.I BANK</title>
+    <style>
+        :root {
+            --neon: #9eff00;
+            --fundo: #000;
+            --texto: #fff;
+            --borda: #1a1a1a;
+        }
+
+        body { 
+            background: var(--fundo); 
+            color: var(--texto); 
+            font-family: 'Courier New', Courier, monospace; 
+            margin: 0; 
+            padding: 50px 10%; 
+            line-height: 1.6;
+        }
+
+        /* Animação de Scan no topo */
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: var(--neon);
+            position: fixed;
+            top: 0;
+            left: 0;
+            box-shadow: 0 0 15px var(--neon);
+            animation: scan 4s linear infinite;
+            z-index: 1000;
+        }
+
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        h1 { 
+            color: var(--neon); 
+            font-size: 2.2rem; 
+            text-transform: uppercase; 
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+
+        .status-bar {
+            background: #0a0a0a;
+            border: 1px solid var(--borda);
+            padding: 10px 20px;
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--neon);
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .protocol-card {
+            border: 1px solid var(--borda);
+            padding: 30px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .protocol-card:hover {
+            border-color: var(--neon);
+            background: #050505;
+        }
+
+        .protocol-card h3 {
+            color: var(--neon);
+            margin: 0 0 15px 0;
+            font-size: 1.3rem;
+        }
+
+        .protocol-card p {
+            color: #888;
+            margin: 0;
+        }
+
+        .protocol-number {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            color: #1a1a1a;
+            font-size: 3rem;
+            font-weight: 900;
+            z-index: -1;
+        }
+
+        .btn-home {
+            display: inline-block;
+            margin-top: 50px;
+            color: var(--neon);
+            text-decoration: none;
+            border: 1px solid var(--neon);
+            padding: 10px 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-home:hover {
+            background: var(--neon);
+            color: #000;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="scan-line"></div>
+
+    <header>
+        <h1>Security_Protocols_v4.2</h1>
+        <div class="status-bar">
+            <span>SISTEMA: PROTEGIDO</span>
+            <span>ENCRIPTAÇÃO: AES-256</span>
+            <span>FIREWALL: ATIVO</span>
+        </div>
+    </header>
+
+    <div class="security-grid">
+        <div class="protocol-card">
+            <span class="protocol-number">01</span>
+            <h3>Criptografia End-to-End</h3>
+            <p>Todas as comunicações entre seu dispositivo e nossos servidores são tuneladas através de camadas de criptografia de nível militar. Seus dados nunca viajam em texto puro.</p>
+        </div>
+
+        <div class="protocol-card">
+            <span class="protocol-number">02</span>
+            <h3>Autenticação Multi-Fator (MFA)</h3>
+            <p>Exigimos biometria ou tokens físicos para qualquer movimentação de saída. Mesmo se sua senha for comprometida, o acesso permanece bloqueado.</p>
+        </div>
+
+        <div class="protocol-card">
+            <span class="protocol-number">03</span>
+            <h3>Zero Trust Architecture</h3>
+            <p>Nenhum usuário ou sistema interno possui acesso total por padrão. Cada transação é verificada individualmente antes de ser processada pelo núcleo do banco.</p>
+        </div>
+
+        <div class="protocol-card">
+            <span class="protocol-number">04</span>
+            <h3>Monitoramento 24/7 Red Team</h3>
+            <p>Nossa equipe de segurança realiza testes de invasão constantes para identificar vulnerabilidades antes que elas possam ser exploradas.</p>
+        </div>
+    </div>
+
+    <a href="index.html" class="btn-home">RE-LOG :: VOLTAR AO INÍCIO</a>
+
+</body>
+</html>

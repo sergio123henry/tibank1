@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carreiras | T.I BANK</title>
+    <style>
+        /* Variável de cor para facilitar mudanças */
+        :root {
+            --neon: #9eff00;
+            --fundo: #000;
+            --texto: #fff;
+        }
+
+        body {
+            background-color: var(--fundo);
+            color: var(--texto);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .header-carreiras {
+            padding: 100px 20px 50px;
+            text-align: center;
+        }
+
+        h1 { 
+            font-size: 3.5rem; 
+            font-weight: 900; 
+            letter-spacing: -2px; 
+            margin: 0; 
+            color: var(--neon); /* Título em Neon */
+        }
+
+        p { color: #888; font-size: 1.2rem; font-weight: 600; }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            padding-bottom: 100px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 60px 0 30px;
+            border-bottom: 2px solid var(--neon); /* Linha Neon */
+            padding-bottom: 10px;
+            display: inline-block;
+            color: var(--neon);
+        }
+
+        /* Estilo do Formulário */
+        .cv-form {
+            background: #0a0a0a;
+            padding: 40px;
+            border: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            box-shadow: 0 0 20px rgba(158, 255, 0, 0.05); /* Brilho sutil no fundo */
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: var(--neon); /* Labels em Neon */
+        }
+
+        .input-group input, .input-group select {
+            background: #000;
+            border: 2px solid #333;
+            padding: 15px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        /* Efeito ao clicar no campo */
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--neon);
+            box-shadow: 0 0 10px rgba(158, 255, 0, 0.2);
+        }
+
+        /* Botão Enviar Neon */
+        .btn-enviar {
+            background: var(--neon);
+            color: #000;
+            border: none;
+            padding: 20px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-enviar:hover {
+            background: #fff; /* Muda para branco no hover */
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(158, 255, 0, 0.4);
+        }
+
+        .voltar {
+            margin-top: 40px;
+            color: var(--neon);
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .voltar:hover { color: #fff; }
+
+        /* Estilizando o Select para não ficar azul feio */
+        select option {
+            background: #000;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="header-carreiras">
+        <h1>CARREIRAS T.I</h1>
+        <p>Faça parte do núcleo tecnológico do T.I Bank.</p>
+    </section>
+
+    <div class="container">
+        <h2>Envie seu Currículo</h2>
+        
+        <form class="cv-form">
+            <div class="input-group">
+                <label>Nome Completo</label>
+                <input type="text" placeholder="EX: JOÃO DA SILVA" required>
+            </div>
+
+            <div class="input-group">
+                <label>E-mail Corporativo</label>
+                <input type="email" placeholder="NOME@EXEMPLO.COM" required>
+            </div>
+
+            <div class="input-group">
+                <label>Área de Atuação</label>
+                <select>
+                    <option>DESENVOLVIMENTO BACKEND</option>
+                    <option>CIBERSEGURANÇA</option>
+                    <option>DESIGN DE PRODUTO</option>
+                    <option>INFRAESTRUTURA / CLOUD</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Link do LinkedIn / GitHub</label>
+                <input type="url" placeholder="HTTPS://...">
+            </div>
+
+            <button type="submit" class="btn-enviar">Enviar Candidatura</button>
+        </form>
+
+        <div style="text-align: center;">
+            <a href="index.html" class="voltar">← Voltar para a Home</a>
+        </div>
+    </div>
+
+</body>
+</html>

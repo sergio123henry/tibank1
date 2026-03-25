@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denúncia Enviada | T.I BANK</title>
+   
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --ti-green: #A3E635;
+            --black-bg: #050505;
+            --white: #FFFFFF;
+            --gray-text: #71717a;
+            --nav-height: 90px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background-color: var(--white);
+            color: var(--deep-black);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            align-items: center;
+        }
+
+        header {
+            background-color: var(--black-bg);
+            width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-area img { height: 60px; }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .success-card {
+            max-width: 500px;
+            padding: 40px;
+        }
+
+        .icon-circle {
+            width: 100px;
+            height: 100px;
+            background-color: #f7fee7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+
+        .icon-circle i {
+            color: var(--ti-green);
+            width: 50px;
+            height: 50px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--gray-text);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .btn-home {
+            background-color: var(--black-bg);
+            color: var(--white);
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-home:hover {
+            transform: scale(1.05);
+            color: var(--ti-green);
+        }
+
+        footer {
+            padding: 30px;
+            color: #ccc;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="logo.png" alt="T.I BANK">
+        </div>
+    </header>
+
+    <main>
+        <div class="success-card">
+            <div class="icon-circle">
+                <i data-lucide="check-circle-2"></i>
+            </div>
+            
+            <h1>Denúncia enviada com sucesso!</h1>
+            
+            <p>Agradecemos a sua colaboração. Nossa equipe de segurança analisará as informações enviadas para tomar as medidas cabíveis contra fraudes e golpes.</p>
+            
+            <a href="index.html" class="btn-home">Voltar para o início</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 T.I BANK - O Banco da Tecnologia</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

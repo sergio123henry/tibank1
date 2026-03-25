@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - T.I BANK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Lado Esquerdo - Formulário e QR Code */
+        .login-side {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        /* Botão Voltar (Passo 1) */
+        .voltar-btn {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            color: #A3E635; /* Verde T.I Bank */
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .voltar-btn:hover { opacity: 0.8; transform: translateX(-5px); }
+
+        /* Botão Sair (Passo 2) - Igual a imagem de referência */
+        .sair-btn {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background-color: #1a1a1a;
+            color: #ccc;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: none; /* Escondido no início */
+        }
+        .sair-btn:hover { background-color: #333; color: #fff; }
+
+        .content-container {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        /* ----- PASSO 1: FORMULÁRIO ----- */
+        #step-1 h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 50px;
+        }
+
+        .input-group { margin-bottom: 30px; position: relative; }
+        .input-group label {
+            display: flex; align-items: center; gap: 5px;
+            font-size: 0.85rem; color: #888; margin-bottom: 10px;
+        }
+        .input-group label i { width: 14px; height: 14px; cursor: help; }
+
+        .login-input {
+            width: 100%; background: transparent; border: none;
+            border-bottom: 1px solid #333; color: #ffffff;
+            font-size: 1.2rem; padding: 8px 0; outline: none; transition: 0.3s;
+        }
+        .login-input::placeholder { color: #333; }
+        .login-input:focus { border-bottom-color: #A3E635; }
+        .login-input.error { border-bottom-color: #E11D48; }
+
+        .error-msg { color: #E11D48; font-size: 0.8rem; margin-top: 8px; display: none; }
+        .error-msg.visible { display: block; }
+
+        .btn-acessar {
+            width: 100%; padding: 16px; border-radius: 30px; border: none;
+            background-color: #1a1a1a; color: #555; font-size: 1rem; font-weight: 600;
+            cursor: not-allowed; transition: 0.3s ease; margin-top: 10px;
+        }
+        .btn-acessar.active { background-color: #A3E635; color: #000000; cursor: pointer; }
+        .btn-acessar.active:hover { transform: scale(1.02); box-shadow: 0 5px 15px rgba(163, 230, 53, 0.2); }
+
+        .signup-link { margin-top: 40px; font-size: 0.85rem; color: #888; }
+        .signup-link a { color: #A3E635; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .signup-link a:hover { text-decoration: underline; }
+
+        /* ----- PASSO 2: QR CODE ----- */
+        #step-2 {
+            display: none; /* Escondido inicialmente */
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        #step-2 h1 { font-size: 2rem; font-weight: 600; margin-bottom: 15px; }
+        
+        #step-2 p {
+            font-size: 0.95rem; color: #aaa; line-height: 1.5; margin-bottom: 40px;
+        }
+
+        .qr-code-box {
+            background-color: #ffffff; padding: 10px; border-radius: 8px;
+            display: inline-block; /* Faz o fundo branco abraçar a imagem */
+        }
+        
+        .qr-code-box img { display: block; width: 150px; height: 150px; }
+
+
+        /* Lado Direito - Imagem/Cartões */
+        .image-side {
+            flex: 1;
+            background: linear-gradient(135deg, #111 0%, #1a2e05 100%);
+            display: flex; justify-content: center; align-items: center;
+            position: relative; overflow: hidden;
+        }
+
+        .image-side img {
+            width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .image-side { display: none; }
+            .login-side { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-side">
+        <a href="index.html" class="voltar-btn" id="btn-voltar"><i data-lucide="arrow-left"></i> Voltar</a>
+        <button class="sair-btn" id="btn-sair">Sair</button>
+        
+        <div class="content-container" id="step-1">
+            <h1>Login T.I BANK</h1>
+            
+            <div class="input-group">
+                <label>Informe seu CPF <i data-lucide="help-circle" title="Digite apenas números"></i></label>
+                <input type="text" id="cpf-login" class="login-input" placeholder="000.000.000-00" maxlength="14" autocomplete="off">
+                <div id="cpf-error" class="error-msg">CPF inválido ou incompleto.</div>
+            </div>
+
+            <button id="btn-acessar" class="btn-acessar" disabled>Acessar</button>
+
+            <p class="signup-link">Ainda não tem uma conta do T.I BANK? <a href="cadastro.html">Abrir agora</a></p>
+        </div>
+
+        <div class="content-container" id="step-2">
+            <h1>Valide seu acesso</h1>
+            <p>Leia o QR Code usando o app do T.I BANK e digite a senha para continuar a validação do acesso.</p>
+            
+            <div class="qr-code-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TIBANK-VALIDACAO" alt="QR Code T.I BANK">
+            </div>
+        </div>
+    </div>
+
+    <div class="image-side">
+        <img src="imagem_final.png" alt="Cartões T.I Bank"> 
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const cpfInput = document.getElementById('cpf-login');
+        const btnAcessar = document.getElementById('btn-acessar');
+        const errorMsg = document.getElementById('cpf-error');
+        
+        // Elementos dos passos e botões
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const btnVoltar = document.getElementById('btn-voltar');
+        const btnSair = document.getElementById('btn-sair');
+
+        // Função de validação de CPF
+        function validarCPF(cpfLimpo) {
+            cpfLimpo = cpfLimpo.replace(/[^\d]+/g, '');
+            if (cpfLimpo.length !== 11 || /^(\d)\1{10}$/.test(cpfLimpo)) return false;
+            let soma = 0, resto;
+            for (let i = 1; i <= 9; i++) soma += parseInt(cpfLimpo.substring(i - 1, i)) * (11 - i);
+            resto = (soma * 10) % 11;
+            if ((resto === 10) || (resto === 11)) resto = 0;
+            if (resto !== parseInt(cpfLimpo.substring(9, 10))) return false;
+            soma = 0;
+            for (let i = 1; i <= 10; i++) soma += parseInt(cpfLimpo.substring(i - 1, i)) * (12 - i);
+            resto = (soma * 10) % 11;
+            if ((resto === 10) || (resto === 11)) resto = 0;
+            if (resto !== parseInt(cpfLimpo.substring(10, 11))) return false;
+            return true;
+        }
+
+        // Máscara e verificação
+        cpfInput.addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, "");
+            v = v.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+            e.target.value = v;
+
+            cpfInput.classList.remove('error');
+            errorMsg.classList.remove('visible');
+
+            if (v.length === 14) {
+                btnAcessar.classList.add('active');
+                btnAcessar.disabled = false;
+            } else {
+                btnAcessar.classList.remove('active');
+                btnAcessar.disabled = true;
+            }
+        });
+
+        // Ação de transição ao clicar em Acessar
+        btnAcessar.addEventListener('click', () => {
+            const ehValido = validarCPF(cpfInput.value);
+            
+            if (!ehValido) {
+                cpfInput.classList.add('error');
+                errorMsg.classList.add('visible');
+                btnAcessar.classList.remove('active');
+                btnAcessar.disabled = true;
+            } else {
+                btnAcessar.innerText = "Acessando...";
+                
+                // Simula um carregamento de 1 segundo e muda para a tela do QR Code
+                setTimeout(() => {
+                    step1.style.display = 'none';      // Esconde o formulário
+                    btnVoltar.style.display = 'none';  // Esconde o "Voltar"
+                    
+                    step2.style.display = 'block';     // Mostra o QR Code
+                    btnSair.style.display = 'block';   // Mostra o "Sair"
+                }, 1000);
+            }
+        });
+
+        // Ação do botão Sair (recarrega a página para voltar ao passo 1)
+        btnSair.addEventListener('click', () => {
+            window.location.reload(); 
+        });
+    </script>
+</body>
+</html>
